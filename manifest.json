@@ -1,0 +1,13 @@
+{
+  "name": "Habit Tracker",
+  "short_name": "Habits",
+  "description": "Offline habit tracker with streaks and weekly goals",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
