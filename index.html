@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Offline habit tracker with streaks. Installs as an app on your phone.">
+  <title>Habit Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Habits</h1>
+    <p id="today"></p>
+  </header>
+
+  <main>
+    <form id="add-form" autocomplete="off">
+      <input id="habit-name" type="text" maxlength="40" placeholder="New habit, e.g. Read 10 pages" required>
+      <select id="habit-goal" title="Days per week">
+        <option value="7">Every day</option>
+        <option value="5">5 days / week</option>
+        <option value="3">3 days / week</option>
+      </select>
+      <button type="submit">Add</button>
+    </form>
+
+    <section id="stats" aria-live="polite"></section>
+
+    <div class="week-head" id="week-head"></div>
+    <ul id="habit-list"></ul>
+    <p id="empty" class="empty">No habits yet. Add your first one above.</p>
+  </main>
+
+  <footer>
+    <button id="export-btn" class="link">Export backup</button>
+    <label class="link">Import backup<input id="import-file" type="file" accept="application/json" hidden></label>
+    <button id="install-btn" class="link" hidden>Install app</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
