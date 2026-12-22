@@ -1,24 +1,27 @@
 # Habit Tracker
 
+**Live:** https://mirmueezakhtar.github.io/habit-tracker-pwa/
+
 A small habit tracker that runs in the browser and installs on your phone like a normal app. It works offline and keeps everything on your device. There is no account and no server.
 
-I made it because most habit apps want a sign-up, show ads, or lock streak history behind a subscription. I only wanted to tick off a few habits each day and see a streak.
+Most habit apps want a sign-up, show ads, or lock the history behind a subscription. This one only ticks off habits and shows how it is going.
 
 ## Features
 
 - Add habits with a weekly goal (for example "Gym, 3 days a week")
-- Tick days in a 7-day grid for the current week
-- Current streak and best streak per habit
+- Tick the last 7 days in the list
+- Current streak and best streak per habit, in days or in weeks
+- Tap a habit to see the last 26 weeks as a heatmap, correct old days, rename it, change the goal, move or delete it
 - Progress against the weekly goal ("2/3 this week")
-- Summary stats at the top (number of habits, done today, longest streak)
+- Summary at the top (done today, weekly goals reached, days in a row)
 - Works offline after the first visit (service worker cache)
 - Installable as an app on Android, iOS (Add to Home Screen) and desktop Chrome/Edge
-- Export your data to a JSON file and import it again on another device
+- Backup to a file and back, and a CSV export for Excel
 - Data is stored in `localStorage`, nothing is sent anywhere
 
 ## Run it
 
-It is plain HTML, CSS and JavaScript. No build step.
+Open the live link, or run it yourself. It is plain HTML, CSS and JavaScript. No build step.
 
 ```bash
 git clone https://github.com/mirmueezakhtar/habit-tracker-pwa.git
@@ -47,22 +50,31 @@ Clearing browser data deletes your habits, so export now and then:
 
 ## How streaks are counted
 
-The current streak counts days in a row that are ticked, going back from today. If today is not ticked yet, counting starts from yesterday, so the streak does not drop to zero in the morning. The best streak is the longest run of ticked days in the whole history of that habit.
+**Every day habits** count days in a row. If today is not ticked yet, the streak from yesterday still stands, so it does not drop to zero in the morning.
+
+**Habits with a goal per week** ("Gym, 3 days a week") count weeks in a row that reached the goal. With days, every rest day would end the streak, although everything went as planned. Weeks go from Monday to Sunday.
 
 ## Files
 
 ```
 index.html     page layout
 style.css      styles (mobile first)
-app.js         state, rendering, streak logic, import/export
+habits.js      dates, streaks, heatmap, checking of backups (no page code, tested)
+app.js         the page
 sw.js          service worker, caches the app for offline use
 manifest.json  app name, colors and icon for installing
 icon.svg       app icon
 ```
 
+## Tests
+
+```bash
+node --test
+```
+
 ## Limitations
 
-- Data lives in one browser. It does not sync between devices on its own; use export/import.
+- Data lives in one browser. It does not sync between devices, use the backup to move it.
 - No reminders yet. Browsers only allow reliable notifications with a push server, which this app does not have.
 
 ## License
