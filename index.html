@@ -21,11 +21,17 @@
       <input id="habit-name" type="text" maxlength="40" placeholder="New habit, e.g. Read 10 pages" required>
       <select id="habit-goal" title="Days per week">
         <option value="7">Every day</option>
+        <option value="6">6 days / week</option>
         <option value="5">5 days / week</option>
+        <option value="4">4 days / week</option>
         <option value="3">3 days / week</option>
+        <option value="2">2 days / week</option>
+        <option value="1">1 day / week</option>
       </select>
       <button type="submit">Add</button>
     </form>
+
+    <p id="message" role="status"></p>
 
     <section id="stats" aria-live="polite"></section>
 
@@ -36,10 +42,13 @@
 
   <footer>
     <button id="export-btn" class="link">Export backup</button>
-    <label class="link">Import backup<input id="import-file" type="file" accept="application/json" hidden></label>
+    <button id="csv-btn" class="link">Export CSV</button>
+    <label class="link">Import backup<input id="import-file" type="file" accept="application/json,.json" class="file"></label>
     <button id="install-btn" class="link" hidden>Install app</button>
+    <a class="link" href="https://github.com/mirmueezakhtar/habit-tracker-pwa">Source code</a>
   </footer>
 
+  <script src="habits.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
