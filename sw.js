@@ -1,6 +1,6 @@
 // Service worker: cache the app shell so it works fully offline.
-var CACHE = "habit-tracker-v1";
-var FILES = ["./", "index.html", "style.css", "app.js", "manifest.json", "icon.svg"];
+var CACHE = "habit-tracker-v2";
+var FILES = ["./", "index.html", "style.css", "habits.js", "app.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }));
